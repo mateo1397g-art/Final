@@ -1,0 +1,381 @@
+:root{
+    --sky-top:#6EC6FF;
+    --sky-bottom:#CDEFE4;
+    --road:#41485A;
+    --road-line:#F4D35E;
+    --vidrio:#1E8A5F;
+    --carton:#1D63C7;
+    --plastico:#F0A93A;
+    --organico:#7A4E2C;
+    --panel:#1B2430;
+    --cream:#FFF7E8;
+    font-family:'Segoe UI', 'Trebuchet MS', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    height:100%;
+    min-height:100vh;
+    background:radial-gradient(circle at 50% -10%, #2c3550, #12161f 70%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    overflow:hidden;
+  }
+  .wrap{
+    width:100%;
+    max-width:1600px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  h1{
+    color:var(--cream);
+    font-size:clamp(20px,4vw,30px);
+    text-align:center;
+    margin:0;
+    text-shadow:0 3px 0 rgba(0,0,0,0.25);
+  }
+  h1 span{color:var(--plastico);}
+
+  /* ---------- HUD ---------- */
+  .hud{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    background:var(--panel);
+    padding:10px 18px;
+    border-radius:14px;
+    color:var(--cream);
+    font-weight:700;
+    box-shadow:0 6px 0 #0a0e14, 0 10px 18px rgba(0,0,0,0.35);
+  }
+  .hud .stat{display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap;}
+  .hud .stat .icon{font-size:18px;}
+  #livesVal{letter-spacing:2px;}
+  .timebar-wrap{
+    flex:1;
+    height:14px;
+    background:#0e131a;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:inset 0 2px 4px rgba(0,0,0,0.6);
+  }
+  #timeBar{
+    height:100%;
+    width:100%;
+    background:linear-gradient(90deg,#68d391,#f6e05e,#e53e3e);
+    transition:width 0.2s linear;
+  }
+
+  /* ---------- STAGE ---------- */
+  .game-stage{
+    position:relative;
+    width:100%;
+    max-width:100%;
+    aspect-ratio:16/9;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 0 #0a0e14, 0 18px 30px rgba(0,0,0,0.45);
+    user-select:none;
+    background:linear-gradient(var(--sky-top), var(--sky-bottom) 65%);
+    flex-shrink:0;
+  }
+  .hud{
+    max-width:100%;
+    flex-shrink:0;
+  }
+  .smog{
+    position:absolute;inset:0;
+    background:#6b7a75;
+    opacity:0.45;
+    pointer-events:none;
+    transition:opacity 0.6s ease;
+    mix-blend-mode:multiply;
+    z-index:2;
+  }
+  .sun{
+    position:absolute;
+    top:6%;
+    right:8%;
+    width:8%;
+    aspect-ratio:1;
+    background:radial-gradient(circle, #FFE9A8, #FFD35C 70%);
+    border-radius:50%;
+    box-shadow:0 0 30px 10px rgba(255,220,140,0.5);
+  }
+
+  /* layout bands, measured from the bottom. The truck lives near the TOP
+     of the stage so bubbles have a long way to fall before reaching the bins. */
+  .buildings{
+    position:absolute;
+    left:0;right:0;
+    bottom:74%;
+    height:26%;
+    display:flex;
+    align-items:flex-end;
+    gap:1.4%;
+    padding:0 2%;
+    z-index:1;
+  }
+  .building{
+    flex:1 0 auto;
+    background:linear-gradient(180deg,#4b5d78,#39475e);
+    border-radius:3px 3px 0 0;
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(var(--cols),1fr);
+    gap:6%;
+    padding:8% 10%;
+    align-content:start;
+  }
+  .building .window{
+    aspect-ratio:1;
+    background:#232c39;
+    border-radius:1px;
+    transition:background 0.4s ease, box-shadow 0.4s ease;
+  }
+  .building .window.lit{
+    background:#FFE9A8;
+    box-shadow:0 0 4px 1px rgba(255,220,140,0.9);
+  }
+  .road{
+    position:absolute;
+    left:0;right:0;
+    bottom:62%;
+    height:12%;
+    background:var(--road);
+    z-index:3;
+    border-top:3px solid #262c37;
+    border-bottom:3px solid #262c37;
+  }
+  .road::after{
+    content:"";
+    position:absolute;
+    top:50%;left:0;right:0;
+    height:4px;
+    transform:translateY(-50%);
+    background-image:repeating-linear-gradient(90deg, var(--road-line) 0 24px, transparent 24px 44px);
+    opacity:0.85;
+  }
+  #truck{
+    position:absolute;
+    bottom:63%;
+    left:5%;
+    width:13%;
+    height:20%;
+    z-index:4;
+    transform:scaleX(1);
+  }
+  .truck-body{
+    position:absolute;
+    bottom:0;left:0;
+    width:68%;height:80%;
+    background:linear-gradient(180deg,#3FAE6B,#2C8C54);
+    border-radius:6px 10px 4px 4px;
+    box-shadow:inset 0 -6px 0 rgba(0,0,0,0.15);
+  }
+  .truck-body::before{
+    content:"♻";
+    position:absolute;
+    top:8%;left:50%;
+    transform:translateX(-50%);
+    color:#EAF7EE;
+    font-size:14px;
+  }
+  .truck-cab{
+    position:absolute;
+    bottom:0;right:-2%;
+    width:36%;height:60%;
+    background:linear-gradient(180deg,#F0A93A,#DB8A1C);
+    border-radius:4px 8px 4px 4px;
+    box-shadow:inset 0 -5px 0 rgba(0,0,0,0.15);
+  }
+  .truck-cab::after{
+    content:"";
+    position:absolute;
+    top:16%;right:14%;
+    width:44%;height:40%;
+    background:#BEE9F5;
+    border-radius:2px;
+  }
+  .wheel{
+    position:absolute;
+    bottom:-10%;
+    width:22%;
+    aspect-ratio:1;
+    background:radial-gradient(circle,#4a4a4a 40%,#161616 70%);
+    border-radius:50%;
+    border:3px solid #0d0d0d;
+    animation:spin 0.5s linear infinite;
+  }
+  .wheel.w1{left:4%;}
+  .wheel.w2{left:52%;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .exhaust{
+    position:absolute;
+    width:9px;height:9px;
+    background:rgba(200,200,200,0.55);
+    border-radius:50%;
+    pointer-events:none;
+    animation:puff 0.9s ease-out forwards;
+    z-index:3;
+  }
+  @keyframes puff{
+    0%{opacity:0.6; transform:scale(0.6) translateY(0);}
+    100%{opacity:0; transform:scale(2.2) translateY(-20px);}
+  }
+
+  #bubbleLayer{
+    position:absolute;inset:0;
+    z-index:6;
+  }
+  .bubble{
+    position:absolute;
+    width:10%;
+    aspect-ratio:1;
+    border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95), rgba(255,255,255,0.55) 30%, rgba(255,255,255,0.15) 70%);
+    box-shadow:0 4px 10px rgba(0,0,0,0.35), inset 0 0 0 2px rgba(255,255,255,0.6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:clamp(15px,2.4vw,24px);
+    cursor:grab;
+    touch-action:none;
+    z-index:7;
+    will-change:transform,top,left;
+  }
+  .bubble.dragging{
+    cursor:grabbing;
+    z-index:20;
+    box-shadow:0 10px 22px rgba(0,0,0,0.45), inset 0 0 0 2px rgba(255,255,255,0.85);
+    transform:scale(1.08);
+  }
+  .bubble.pop{
+    animation:pop 0.3s ease forwards;
+    pointer-events:none;
+  }
+  @keyframes pop{
+    to{transform:scale(1.6);opacity:0;}
+  }
+  .bubble.fall-fade{
+    animation:fallFade 0.35s ease forwards;
+    pointer-events:none;
+  }
+  @keyframes fallFade{
+    to{transform:translateY(10px) scale(0.7);opacity:0;}
+  }
+
+  #binsRow{
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:16%;
+    display:flex;
+    z-index:5;
+    background:#232a35;
+    border-top:3px solid #171c24;
+  }
+  .bin{
+    flex:1;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-weight:800;
+    font-size:clamp(9px,1.6vw,13px);
+    letter-spacing:0.5px;
+    border-right:2px solid rgba(0,0,0,0.2);
+    transition:filter 0.15s, transform 0.15s;
+  }
+  .bin:last-child{border-right:none;}
+  .bin .lid{
+    position:absolute;
+    top:-20%;
+    width:64%;
+    height:35%;
+    border-radius:6px 6px 0 0;
+    background:inherit;
+    filter:brightness(0.85);
+  }
+  .bin[data-type="vidrio"]{background:var(--vidrio);}
+  .bin[data-type="carton"]{background:var(--carton);}
+  .bin[data-type="plastico"]{background:var(--plastico);}
+  .bin[data-type="organico"]{background:var(--organico);}
+  .bin .emoji{font-size:clamp(16px,2.6vw,24px);margin-bottom:2px;}
+  .bin.hover-ok{filter:brightness(1.3);transform:scale(1.04);}
+  .bin.hover-bad{filter:brightness(1.3) saturate(0.4);}
+  .bin.shake{animation:shake 0.35s;}
+  @keyframes shake{
+    20%{transform:translateX(-4px);}
+    40%{transform:translateX(4px);}
+    60%{transform:translateX(-3px);}
+    80%{transform:translateX(3px);}
+  }
+  .bin.flash{animation:flash 0.35s;}
+  @keyframes flash{
+    50%{filter:brightness(1.6);}
+  }
+
+  .floater{
+    position:absolute;
+    font-weight:900;
+    font-size:18px;
+    pointer-events:none;
+    z-index:30;
+    animation:floatUp 0.8s ease forwards;
+  }
+  @keyframes floatUp{
+    to{transform:translateY(-40px);opacity:0;}
+  }
+
+  /* ---------- Overlays ---------- */
+  .overlay{
+    position:absolute;inset:0;
+    background:rgba(10,14,20,0.88);
+    color:var(--cream);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    text-align:center;
+    padding:24px;
+    z-index:50;
+  }
+  .overlay.hidden{display:none;}
+  .overlay h2{margin:0;font-size:clamp(22px,4.5vw,30px);}
+  .overlay p{margin:0;max-width:500px;line-height:1.5;font-size:14px;color:#d7dee6;}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px;
+  }
+  .legend span{
+    display:flex;align-items:center;gap:6px;
+    background:#1b2430;padding:6px 10px;border-radius:20px;font-size:13px;font-weight:700;
+  }
+  .legend .dot{width:12px;height:12px;border-radius:50%;}
+  .dot.vidrio{background:var(--vidrio);}
+  .dot.carton{background:var(--carton);}
+  .dot.plastico{background:var(--plastico);}
+  .dot.organico{background:var(--organico);}
+
+  button.primary{
+    background:var(--plastico);
+    color:#241400;
+    border:none;
+    font-weight:800;
+    font-size:16px;
+    padding:12px 28px;
+    border-radius:30px;
+    cursor:pointer;
+    box-shadow:0 5px 0 #a5680f;
+    transition:transform 0.1s;
+  }
+  button.primary:active{transform:translateY(4px);box-shadow:0 1px 0 #a5680f;}
+
+  #endScore{font-size:20px;font-weight:800;color:#fff;}

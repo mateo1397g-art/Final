@@ -1,0 +1,26 @@
+RECICLA CIUDAD - Instrucciones (version PC)
+=============================================
+
+Este juego esta hecho con 3 archivos separados:
+- index.html  -> la estructura del juego
+- style.css   -> todos los estilos y animaciones
+- script.js   -> toda la logica del juego
+
+Como jugar:
+1. Descomprime este .zip completo en una carpeta de tu PC (los 3 archivos
+   deben quedar juntos en la misma carpeta, NO los muevas por separado).
+2. Haz doble clic en "index.html" (se abrira en tu navegador: Chrome, Edge, Firefox).
+3. Presiona el boton "Comenzar" para iniciar el juego.
+4. Con el mouse, arrastra cada burbuja de basura que suelta el camion hasta el
+   tacho del color correcto:
+   - Verde    = Vidrio
+   - Azul     = Carton
+   - Amarillo = Plastico
+   - Marron   = Organico
+5. Tienes 60 segundos y 3 vidas. Pierdes una vida si la basura cae al piso
+   o si la llevas al tacho equivocado.
+
+Hecho 100% con HTML, CSS y JavaScript puro (sin librerias externas).
+No necesita internet ni instalacion.
+
+Disfruta el juego!

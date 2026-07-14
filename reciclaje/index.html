@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recicla Ciudad 🚛</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>♻️ Recicla <span>Ciudad</span></h1>
+
+  <div class="hud">
+    <div class="stat"><span class="icon">⭐</span><span id="scoreVal">0</span></div>
+    <div class="timebar-wrap"><div id="timeBar"></div></div>
+    <div class="stat"><span class="icon">⏱</span><span id="timeVal">60</span>s</div>
+    <div class="stat"><span id="livesVal">❤❤❤</span></div>
+  </div>
+
+  <div class="game-stage" id="stage">
+    <div class="sun"></div>
+    <div class="buildings" id="buildings"></div>
+    <div class="smog" id="smog"></div>
+    <div class="road"></div>
+    <div id="truck">
+      <div class="truck-cab"></div>
+      <div class="truck-body"></div>
+      <div class="wheel w1"></div>
+      <div class="wheel w2"></div>
+    </div>
+    <div id="bubbleLayer"></div>
+    <div id="binsRow">
+      <div class="bin" data-type="vidrio"><div class="lid"></div><span class="emoji">🍾</span>VIDRIO</div>
+      <div class="bin" data-type="carton"><div class="lid"></div><span class="emoji">📦</span>CARTÓN</div>
+      <div class="bin" data-type="plastico"><div class="lid"></div><span class="emoji">🧴</span>PLÁSTICO</div>
+      <div class="bin" data-type="organico"><div class="lid"></div><span class="emoji">🍌</span>ORGÁNICO</div>
+    </div>
+
+    <div class="overlay" id="startScreen">
+      <h2>🚛 El camión va soltando basura...</h2>
+      <p>Arrastra cada burbuja de basura al tacho correcto antes de que caiga al suelo. Tienes <b>60 segundos</b> y solo <b>3 vidas</b>: pierdes una si la basura cae o si la llevas al tacho equivocado.</p>
+      <div class="legend">
+        <span><span class="dot vidrio"></span>Vidrio</span>
+        <span><span class="dot carton"></span>Cartón</span>
+        <span><span class="dot plastico"></span>Plástico</span>
+        <span><span class="dot organico"></span>Orgánico</span>
+      </div>
+      <button class="primary" id="startBtn">Comenzar ▶</button>
+    </div>
+
+    <div class="overlay hidden" id="endScreen">
+      <h2 id="endTitle">¡Tiempo!</h2>
+      <p id="endMsg">Así de limpia dejaste la ciudad:</p>
+      <div id="endScore">0 puntos</div>
+      <button class="primary" id="restartBtn">Jugar de nuevo 🔁</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
